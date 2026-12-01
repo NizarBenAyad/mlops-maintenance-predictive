@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-01T18:08:43.049291+00:00",
+  "fichier": "data/raw/ai4i2020.csv",
+  "sha256": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+  "n_lignes": 10000,
+  "decision": "ACCEPTE",
+  "n_erreurs": 0,
+  "erreurs": []
+}

@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-01T18:08:49.935836+00:00",
+  "fichier": "data/samples/invalid_batch.csv",
+  "sha256": "017f8241241e5824ca8818f5baf44606ebe2d1d67ed62a1c2353592e16c50d0a",
+  "n_lignes": 5,
+  "decision": "REJETE",
+  "n_erreurs": 5,
+  "erreurs": [
+    {
+      "column": NaN,
+      "check": "taux de panne hors de l'intervalle attendu [1 %, 10 %]",
+      "failure_case": "False"
+    },
+    {
+      "column": "type",
+      "check": "isin(['L', 'M', 'H'])",
+      "failure_case": "X"
+    },
+    {
+      "column": "air_temperature_k",
+      "check": "not_nullable",
+      "failure_case": NaN
+    },
+    {
+      "column": "torque_nm",
+      "check": "in_range(0, 100)",
+      "failure_case": "-5.0"
+    },
+    {
+      "column": "machine_failure",
+      "check": "isin([0, 1])",
+      "failure_case": "2"
+    }
+  ]
+}

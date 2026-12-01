@@ -1,0 +1,23 @@
+{
+  "source": "data/raw/ai4i2020.csv",
+  "sha256_brut": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+  "sha256_train": "bc8a7df4e666b9b14d16c2b06f40b7bf1850d3273db00f303954012daf7e2c06",
+  "sha256_test": "bf5538a4dda024810d9cb39b3db3be563177444e2b003521d52f593d04a7053f",
+  "n_train": 8000,
+  "n_test": 2000,
+  "taux_panne_train": 0.0339,
+  "taux_panne_test": 0.034,
+  "colonnes_retirees": [
+    "udi",
+    "product_id",
+    "twf",
+    "hdf",
+    "pwf",
+    "osf",
+    "rnf"
+  ],
+  "parametres": {
+    "test_size": 0.2,
+    "random_state": 42
+  }
+}
