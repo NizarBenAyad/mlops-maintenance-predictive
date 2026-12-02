@@ -1,0 +1,23 @@
+data:
+  raw_path: data/raw/ai4i2020.csv
+  processed_dir: data/processed
+  target: machine_failure
+  test_size: 0.2
+  random_state: 42
+  drop_columns: [udi, product_id, twf, hdf, pwf, osf, rnf]
+
+model:
+  type: logistic_regression
+  C: 0.01
+  class_weight: null
+  threshold: 0.5
+
+costs:
+  false_negative: 10000
+  false_positive: 500
+
+gate:
+  min_recall: 0.70
+  min_precision: 0.50
+  min_roc_auc: 0.90
+  tolerance: 0.02
