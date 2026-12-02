@@ -1,0 +1,2 @@
+{"date": "2026-12-02T21:01:49.139662+00:00", "action": "promotion", "decision": "ACCEPTEE", "challenger": 1, "cout_challenger": 101000.0, "motif": "Premier modele valide par la quality gate"}
+{"date": "2026-12-02T21:02:01.470761+00:00", "action": "rollback", "decision": "IMPOSSIBLE", "raison": "aucune version precedente", "motif": "Test : aucune version precedente"}
