@@ -20,7 +20,7 @@ from src.features import CATEGORICAL, ENGINEERED, NUMERIC, add_features
 
 TRACKING_URI = "sqlite:///mlflow.db"
 EXPERIMENT = "maintenance-predictive"
-
+SKOPS_TRUSTED_TYPES = ["src.features.add_features", "sklearn.tree._tree.Tree"]
 
 def git_commit() -> str:
     try:
@@ -112,7 +112,11 @@ def main():
 
         signature = infer_signature(X_train, pipe.predict_proba(X_train)[:, 1])
         info = mlflow.sklearn.log_model(
-            pipe, name="model", signature=signature, input_example=X_train.head(3)
+            pipe,
+            name="model",
+            signature=signature,
+            input_example=X_train.head(3),
+            skops_trusted_types=SKOPS_TRUSTED_TYPES,
         )
 
         result = {

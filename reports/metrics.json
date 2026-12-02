@@ -1,0 +1,25 @@
+{
+  "run_id": "178156b56f4f4bdaa9239a5720726d34",
+  "model_uri": "models:/m-b9245bfb364a4cffb51e17ac11e034a5",
+  "config": "configs/params.yaml",
+  "model": {
+    "type": "random_forest",
+    "n_estimators": 300,
+    "max_depth": 12,
+    "min_samples_leaf": 2,
+    "class_weight": "balanced",
+    "threshold": 0.5
+  },
+  "metrics": {
+    "recall": 0.8676,
+    "precision": 0.7284,
+    "f1": 0.7919,
+    "roc_auc": 0.9848,
+    "accuracy": 0.9845,
+    "tp": 59,
+    "fp": 22,
+    "fn": 9,
+    "tn": 1910,
+    "cout_metier_eur": 101000
+  }
+}

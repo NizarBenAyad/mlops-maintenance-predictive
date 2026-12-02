@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-02T20:31:40.342973+00:00",
+  "run_id": "ee76af21a8bc421f9cc80883bab5406d",
+  "config": "configs/params_weak.yaml",
+  "decision": "REJETE",
+  "controles": [
+    {
+      "regle": "recall >= seuil",
+      "valeur": 0.0,
+      "seuil": 0.7,
+      "ok": false
+    },
+    {
+      "regle": "precision >= seuil",
+      "valeur": 0.0,
+      "seuil": 0.5,
+      "ok": false
+    },
+    {
+      "regle": "roc_auc >= seuil",
+      "valeur": 0.8734,
+      "seuil": 0.9,
+      "ok": false
+    }
+  ],
+  "version_production_comparee": null
+}

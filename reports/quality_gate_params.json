@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-02T20:33:21.298614+00:00",
+  "run_id": "178156b56f4f4bdaa9239a5720726d34",
+  "config": "configs/params.yaml",
+  "decision": "ACCEPTE",
+  "controles": [
+    {
+      "regle": "recall >= seuil",
+      "valeur": 0.8676,
+      "seuil": 0.7,
+      "ok": true
+    },
+    {
+      "regle": "precision >= seuil",
+      "valeur": 0.7284,
+      "seuil": 0.5,
+      "ok": true
+    },
+    {
+      "regle": "roc_auc >= seuil",
+      "valeur": 0.9848,
+      "seuil": 0.9,
+      "ok": true
+    }
+  ],
+  "version_production_comparee": null,
+  "version_enregistree": 1
+}
