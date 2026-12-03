@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-02T20:33:21.298614+00:00",
-  "run_id": "178156b56f4f4bdaa9239a5720726d34",
+  "date": "2026-12-03T10:38:18.132966+00:00",
+  "run_id": "642036ffa56e4139a20bf8e2518aec73",
   "config": "configs/params.yaml",
   "decision": "ACCEPTE",
   "controles": [
@@ -21,8 +21,14 @@
       "valeur": 0.9848,
       "seuil": 0.9,
       "ok": true
+    },
+    {
+      "regle": "recall >= production v1 - tolerance",
+      "valeur": 0.8676,
+      "seuil": 0.8476,
+      "ok": true
     }
   ],
-  "version_production_comparee": null,
-  "version_enregistree": 1
+  "version_production_comparee": 1,
+  "version_enregistree": 2
 }

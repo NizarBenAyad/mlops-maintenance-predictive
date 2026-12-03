@@ -1,2 +1,3 @@
 {"date": "2026-12-02T21:01:49.139662+00:00", "action": "promotion", "decision": "ACCEPTEE", "challenger": 1, "cout_challenger": 101000.0, "motif": "Premier modele valide par la quality gate"}
 {"date": "2026-12-02T21:02:01.470761+00:00", "action": "rollback", "decision": "IMPOSSIBLE", "raison": "aucune version precedente", "motif": "Test : aucune version precedente"}
+{"date": "2026-12-03T10:38:21.198128+00:00", "action": "promotion", "decision": "ACCEPTEE", "challenger": 2, "cout_challenger": 101000.0, "motif": "Pipeline automatique", "production": 1, "cout_production": 101000.0}

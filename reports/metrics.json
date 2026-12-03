@@ -1,6 +1,6 @@
 {
-  "run_id": "178156b56f4f4bdaa9239a5720726d34",
-  "model_uri": "models:/m-b9245bfb364a4cffb51e17ac11e034a5",
+  "run_id": "642036ffa56e4139a20bf8e2518aec73",
+  "model_uri": "models:/m-c15caf7743834b36b45ef7888ea49a17",
   "config": "configs/params.yaml",
   "model": {
     "type": "random_forest",
