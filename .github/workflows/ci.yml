@@ -70,7 +70,7 @@ jobs:
 
       - name: Sauvegarde des rapports
         if: always()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: rapports-${{ github.sha }}
           path: reports/
