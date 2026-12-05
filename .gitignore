@@ -226,3 +226,4 @@ mlflow.db
 mlruns/
 mlartifacts/
 models/production/
+data/predictions/
