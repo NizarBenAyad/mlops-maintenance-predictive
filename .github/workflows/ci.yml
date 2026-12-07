@@ -53,6 +53,11 @@ jobs:
       - name: Tests de l'API
         run: python -m pytest -v
 
+      - name: Verification des regles d'alerte et du tableau de bord
+        run: |
+          docker run --rm -v "$PWD/monitoring:/m" --entrypoint promtool prom/prometheus:v3.0.1 check rules /m/alerts.yml
+          python -c "import json; json.load(open('monitoring/grafana/dashboards/maintenance.json')); print('Tableau de bord Grafana : JSON valide')"
+
       - name: Construction de l'image Docker
         run: docker build -t maintenance-api:${{ github.sha }} .
 
@@ -67,6 +72,7 @@ jobs:
           curl -sf -X POST http://localhost:8000/predict \
             -H "Content-Type: application/json" \
             -d '{"type":"M","air_temperature_k":298.1,"process_temperature_k":308.6,"rotational_speed_rpm":1551,"torque_nm":42.8,"tool_wear_min":0}'
+          curl -sf http://localhost:8000/metrics | grep predictions_total
 
       - name: Sauvegarde des rapports
         if: always()

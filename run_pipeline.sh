@@ -22,7 +22,11 @@ python -m src.export_model
 echo "=== 7/8 Tests ==="
 python -m pytest -q
 
-echo "=== 8/8 Construction et lancement de l'API ==="
+echo "=== 8/8 Construction et lancement de l'API et du monitoring ==="
+mkdir -p data/predictions
 docker compose up --build -d
 
-echo "Pipeline termine : API disponible sur http://localhost:8000/docs"
+echo "Pipeline termine :"
+echo "  API        : http://localhost:8000/docs"
+echo "  Prometheus : http://localhost:9090"
+echo "  Grafana    : http://localhost:3000"

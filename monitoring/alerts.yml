@@ -1,0 +1,47 @@
+groups:
+  - name: maintenance-predictive
+    rules:
+      - alert: ApiIndisponible
+        expr: up{job="maintenance-api"} == 0
+        for: 30s
+        labels:
+          severity: critique
+        annotations:
+          summary: "L'API de prediction ne repond plus"
+          decision: "Redemarrer le conteneur ; si l'echec persiste apres un deploiement, rollback vers previous_production"
+
+      - alert: DeriveDonnees
+        expr: max(drift_psi) > 0.2
+        for: 30s
+        labels:
+          severity: avertissement
+        annotations:
+          summary: "Derive detectee sur au moins une variable d'entree (PSI > 0.2)"
+          decision: "Analyser la cause avec le responsable maintenance, collecter le feedback, reentrainer et repasser la quality gate"
+
+      - alert: TauxRejetsEleve
+        expr: sum(rate(validation_errors_total[1m])) / (sum(rate(validation_errors_total[1m])) + sum(rate(predictions_total[1m]))) > 0.1
+        for: 30s
+        labels:
+          severity: avertissement
+        annotations:
+          summary: "Plus de 10 % des requetes sont rejetees par le contrat d'entree"
+          decision: "Verifier les capteurs et le systeme qui envoie les mesures ; ne pas modifier le modele"
+
+      - alert: LatenceElevee
+        expr: histogram_quantile(0.95, sum(rate(prediction_latency_seconds_bucket[1m])) by (le)) > 0.2
+        for: 1m
+        labels:
+          severity: avertissement
+        annotations:
+          summary: "Latence p95 superieure a 200 ms"
+          decision: "Verifier la charge du serveur et ajouter des ressources si besoin"
+
+      - alert: TauxInterventionAnormal
+        expr: sum(rate(predictions_total{decision="PLANIFIER_INTERVENTION"}[2m])) / sum(rate(predictions_total[2m])) > 0.15
+        for: 1m
+        labels:
+          severity: avertissement
+        annotations:
+          summary: "Plus de 15 % des predictions demandent une intervention"
+          decision: "Verifier aupres de l'atelier si les pannes augmentent reellement ; sinon suspecter le modele et envisager un rollback"
