@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-07T21:26:42.488146+00:00",
+  "nom": "v4",
+  "model_version": "4",
+  "n_feedback": 600,
+  "matrice": {
+    "tp": 24,
+    "fp": 9,
+    "fn": 2,
+    "tn": 565
+  },
+  "reel": {
+    "recall": 0.9231,
+    "precision": 0.7273,
+    "taux_intervention": 0.055,
+    "cout_metier_eur": 24500,
+    "cout_pour_1000_machines_eur": 40833
+  },
+  "hors_ligne": {
+    "recall": 0.8824,
+    "precision": 0.6316,
+    "cout_pour_1000_machines_eur": 48750
+  },
+  "problemes": [],
+  "decision": "CONFORME",
+  "action": "Aucune action : la performance reelle confirme l'evaluation hors ligne"
+}

@@ -13,7 +13,7 @@ model:
   min_samples_leaf: 2
   class_weight: balanced
   threshold: 0.5
-
+    
 costs:
   false_negative: 10000
   false_positive: 500

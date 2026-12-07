@@ -1,18 +1,18 @@
 {
-  "date": "2026-12-03T10:38:18.132966+00:00",
-  "run_id": "642036ffa56e4139a20bf8e2518aec73",
+  "date": "2026-12-07T21:20:33.267314+00:00",
+  "run_id": "b8dc1d1dd98044f2b8fb465ec2cee0e7",
   "config": "configs/params.yaml",
   "decision": "ACCEPTE",
   "controles": [
     {
       "regle": "recall >= seuil",
-      "valeur": 0.8676,
+      "valeur": 0.8824,
       "seuil": 0.7,
       "ok": true
     },
     {
       "regle": "precision >= seuil",
-      "valeur": 0.7284,
+      "valeur": 0.6316,
       "seuil": 0.5,
       "ok": true
     },
@@ -23,12 +23,12 @@
       "ok": true
     },
     {
-      "regle": "recall >= production v1 - tolerance",
-      "valeur": 0.8676,
+      "regle": "recall >= production v2 - tolerance",
+      "valeur": 0.8824,
       "seuil": 0.8476,
       "ok": true
     }
   ],
-  "version_production_comparee": 1,
-  "version_enregistree": 2
+  "version_production_comparee": 2,
+  "version_enregistree": 4
 }
