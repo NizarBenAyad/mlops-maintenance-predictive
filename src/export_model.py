@@ -4,8 +4,10 @@ import shutil
 from pathlib import Path
 
 import mlflow
+import pandas as pd
 from mlflow import MlflowClient
 
+from src.features import NUMERIC
 from src.quality_gate import MODEL_NAME
 from src.train import TRACKING_URI
 
@@ -25,6 +27,9 @@ def main():
     local = mlflow.artifacts.download_artifacts(
         artifact_uri=f"models:/{MODEL_NAME}/{v.version}", dst_path=str(OUT / "model")
     )
+
+    train = pd.read_csv("data/processed/train.csv")
+    train[NUMERIC].to_csv(OUT / "reference.csv", index=False, lineterminator="\n")
 
     info = {
         "model_name": MODEL_NAME,

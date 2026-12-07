@@ -55,3 +55,12 @@ def test_champ_manquant_rejete():
 def test_champ_inconnu_rejete():
     r = client.post("/predict", json={**VALID, "twf": 1})
     assert r.status_code == 422
+
+
+def test_metriques_exposees():
+    client.post("/predict", json=VALID)
+    r = client.get("/metrics")
+    assert r.status_code == 200
+    assert "predictions_total" in r.text
+    assert "validation_errors_total" in r.text
+    assert "drift_psi" in r.text
