@@ -7,7 +7,7 @@
   ],
   "timezone": "browser",
   "schemaVersion": 39,
-  "version": 1,
+  "version": 2,
   "editable": true,
   "refresh": "5s",
   "time": {
@@ -37,7 +37,9 @@
             "uid": "prometheus"
           },
           "expr": "model_info",
-          "legendFormat": "v{{version}}"
+          "legendFormat": "v{{version}}",
+          "instant": true,
+          "range": false
         }
       ],
       "fieldConfig": {
@@ -92,7 +94,9 @@
             "uid": "prometheus"
           },
           "expr": "sum(predictions_total)",
-          "legendFormat": ""
+          "legendFormat": "",
+          "instant": true,
+          "range": false
         }
       ],
       "fieldConfig": {
@@ -147,7 +151,9 @@
             "uid": "prometheus"
           },
           "expr": "sum(validation_errors_total)",
-          "legendFormat": ""
+          "legendFormat": "",
+          "instant": true,
+          "range": false
         }
       ],
       "fieldConfig": {
@@ -202,7 +208,9 @@
             "uid": "prometheus"
           },
           "expr": "max(drift_psi)",
-          "legendFormat": ""
+          "legendFormat": "",
+          "instant": true,
+          "range": false
         }
       ],
       "fieldConfig": {
