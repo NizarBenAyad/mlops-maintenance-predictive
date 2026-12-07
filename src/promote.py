@@ -54,9 +54,10 @@ def promote(client, motif):
     if production is not None:
         p = metrics_of(client, production)
         details |= {"production": production.version, "cout_production": p["cout_metier_eur"]}
-        if c["cout_metier_eur"] > p["cout_metier_eur"]:
-            details["raison"] = "cout metier du challenger superieur a celui de la production"
+        if c["cout_metier_eur"] >= p["cout_metier_eur"]:
+            details["raison"] = "aucune amelioration du cout metier par rapport a la production"
             client.set_model_version_tag(MODEL_NAME, challenger.version, "promotion", "REFUSEE")
+            client.delete_registered_model_alias(MODEL_NAME, "challenger")
             log_decision("promotion", "REFUSEE", details)
             return 1
         client.set_registered_model_alias(MODEL_NAME, "previous_production", production.version)

@@ -20,6 +20,7 @@ from src.features import NUMERIC
 
 MODEL_DIR = Path(os.getenv("MODEL_DIR", "models/production"))
 PREDICTIONS_LOG = Path(os.getenv("PREDICTIONS_LOG", "data/predictions/predictions.jsonl"))
+FEEDBACK_LOG = Path(os.getenv("FEEDBACK_LOG", "data/predictions/feedback.jsonl"))
 DRIFT_EVERY = 20
 
 PREDICTIONS = Counter("predictions_total", "Nombre de predictions servies", ["decision"])
@@ -33,6 +34,7 @@ PROBABILITY = Histogram(
 FEATURE_MEAN = Gauge("input_feature_mean", "Moyenne glissante des variables d'entree", ["feature"])
 DRIFT_PSI = Gauge("drift_psi", "Indice PSI de derive par variable", ["feature"])
 MODEL_INFO = Gauge("model_info", "Modele actuellement servi", ["version", "run_id"])
+FEEDBACKS = Counter("feedback_total", "Retours terrain recus", ["panne_reelle"])
 
 
 class MachineInput(BaseModel):
@@ -56,6 +58,13 @@ class MachineInput(BaseModel):
     rotational_speed_rpm: float = Field(ge=1000, le=3000)
     torque_nm: float = Field(ge=0, le=100)
     tool_wear_min: float = Field(ge=0, le=300)
+
+
+class FeedbackInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    prediction_id: str
+    panne_reelle: bool
 
 
 class PredictionOutput(BaseModel):
@@ -82,7 +91,7 @@ STATE = {"n": 0}
 app = FastAPI(
     title="API Maintenance predictive",
     description="Predit le risque de panne d'une machine a partir de ses mesures capteurs.",
-    version="1.1.0",
+    version="1.2.0",
 )
 
 
@@ -103,9 +112,9 @@ def update_monitoring(entrees: dict):
             DRIFT_PSI.labels(feature=f).set(d["psi"])
 
 
-def log_prediction(record: dict):
-    PREDICTIONS_LOG.parent.mkdir(parents=True, exist_ok=True)
-    with PREDICTIONS_LOG.open("a", encoding="utf-8") as f:
+def append_jsonl(path: Path, record: dict):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as f:
         f.write(json.dumps(record, ensure_ascii=False) + "\n")
 
 
@@ -140,7 +149,7 @@ def predict(machine: MachineInput):
         seuil=INFO["threshold"],
         model_version=INFO["model_version"],
     )
-    log_prediction({
+    append_jsonl(PREDICTIONS_LOG, {
         "prediction_id": output.prediction_id,
         "date": datetime.now(timezone.utc).isoformat(),
         "model_version": output.model_version,
@@ -149,6 +158,18 @@ def predict(machine: MachineInput):
         "panne_predite": panne,
     })
     return output
+
+
+@app.post("/feedback", status_code=201)
+def feedback(retour: FeedbackInput):
+    record = {
+        "prediction_id": retour.prediction_id,
+        "panne_reelle": retour.panne_reelle,
+        "date": datetime.now(timezone.utc).isoformat(),
+    }
+    append_jsonl(FEEDBACK_LOG, record)
+    FEEDBACKS.labels(panne_reelle=str(retour.panne_reelle).lower()).inc()
+    return {"statut": "enregistre", **record}
 
 
 @app.get("/metrics")

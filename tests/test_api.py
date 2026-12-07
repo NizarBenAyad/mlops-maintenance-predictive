@@ -64,3 +64,15 @@ def test_metriques_exposees():
     assert "predictions_total" in r.text
     assert "validation_errors_total" in r.text
     assert "drift_psi" in r.text
+
+
+def test_feedback_enregistre():
+    prediction = client.post("/predict", json=VALID).json()
+    r = client.post("/feedback", json={"prediction_id": prediction["prediction_id"], "panne_reelle": False})
+    assert r.status_code == 201
+    assert r.json()["statut"] == "enregistre"
+
+
+def test_feedback_invalide_rejete():
+    r = client.post("/feedback", json={"prediction_id": "abc", "panne_reelle": "peut-etre"})
+    assert r.status_code == 422
