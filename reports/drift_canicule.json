@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-07T09:03:52.284503+00:00",
+  "scenario": "canicule",
+  "n_predictions": 200,
+  "seuil_psi": 0.2,
+  "taux_intervention": 0.06,
+  "variables_en_derive": [
+    "air_temperature_k",
+    "process_temperature_k"
+  ],
+  "decision": "DERIVE_DETECTEE",
+  "action": "Analyser la cause avec le responsable maintenance, collecter les vrais resultats (feedback), puis reentrainer et repasser la quality gate",
+  "detail": {
+    "air_temperature_k": {
+      "psi": 5.5159,
+      "ks_pvalue": 0.0,
+      "derive": true
+    },
+    "process_temperature_k": {
+      "psi": 7.1497,
+      "ks_pvalue": 0.0,
+      "derive": true
+    },
+    "rotational_speed_rpm": {
+      "psi": 0.0508,
+      "ks_pvalue": 0.675039,
+      "derive": false
+    },
+    "torque_nm": {
+      "psi": 0.0458,
+      "ks_pvalue": 0.455972,
+      "derive": false
+    },
+    "tool_wear_min": {
+      "psi": 0.0873,
+      "ks_pvalue": 0.695591,
+      "derive": false
+    }
+  }
+}
